@@ -11,7 +11,7 @@ Trocchio Lorenzo 5^Ci
 ## Client
 Iniziando dal client, dobbiamo creare inizialmente un DatagramSocket:
 
-`DatagramSocket clientSocket = new DatagramSocket();`
+`DatagramSocket socketClient = new DatagramSocket();`
 ***
 
 Dichiariamo anche un buffer, un indirizzo e una porta:
@@ -23,12 +23,12 @@ Dichiariamo anche un buffer, un indirizzo e una porta:
 
 Dobbiamo poi creare un DatagramPacket con i rispettivi parametri:
 
-`DatagramPacket clientPacket = new DatagramPacket(buffer, buffer.length,indirizzo,porta);`
+`DatagramPacket packetClient = new DatagramPacket(buffer, buffer.length,indirizzo,porta);`
 ***
 
 Inviamo il datagram:
 
-`clientSocket.send(clientPacket);`
+`socketClient.send(clientPacket);`
 ***
 
 Creiamo un altro datagram per la risposta:
@@ -38,7 +38,7 @@ Creiamo un altro datagram per la risposta:
 
 Lo riceviamo:
 
-`clientSocket.recieve(packet);`
+`socketClient.recieve(packet);`
 ***
 
 Questa è la parte principale per il Client.
@@ -46,7 +46,7 @@ Questa è la parte principale per il Client.
 ## Server
 Per il server dobbiamo anche creare inizialmente un DatagramSocket:
 
-`DatagramSocket servSocket = new DatagramSocket();`
+`DatagramSocket socketServer = new DatagramSocket();`
 ***
 
 Dichiariamo un buffer:
@@ -61,7 +61,7 @@ Creiamo un packet per la ricezione:
 
 Riceviamo la richiesta dal client:
 
-`servSocket.recieve(richiesta);`
+`socketServer.recieve(richiesta);`
 ***
 
 Dichiariamo un indirizzo e una porta prendendo i valori dal pacchetto ricevuto:
@@ -71,12 +71,12 @@ Dichiariamo un indirizzo e una porta prendendo i valori dal pacchetto ricevuto:
 ***
 Dobbiamo creare un DatagramPacket di risposta con i rispettivi parametri:
 
-`DatagramPacket serverPacket = new DatagramPacket(buffer, buffer.length,indirizzo,porta);`
+`DatagramPacket packetServer = new DatagramPacket(buffer, buffer.length,indirizzo,porta);`
 ***
 
 Inviamo il datagram:
 
-`clientSocket.send(serverPacket);`
+`socketClient.send(packetServer);`
 ***
 
 Creiamo un altro datagram per la risposta:
@@ -84,7 +84,7 @@ Creiamo un altro datagram per la risposta:
 
 Lo riceviamo:
 
-`socket.recieve(packet);`
+`socketServer.recieve(packet);`
 ***
 
 Questa è la parte principale per il Server.
