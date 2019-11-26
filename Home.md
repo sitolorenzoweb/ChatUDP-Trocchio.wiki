@@ -90,4 +90,49 @@ Lo riceviamo:
 Questa è la parte principale per il Server.
 
 
-## Codice Aggiuntivo
+# Codice Aggiuntivo
+
+## HashMap
+
+
+`import java.util.HashMap;`
+
+
+L' HashMap è una tabella formata da array di coppie (chiave, valore) che permette appunto di salvare due tipi di dati: nel nostro caso, esso viene utilizzato per prendere IP e porta.
+
+Dichiariamo un HashMap con IP e porta:
+
+`HashMap<InetAddress, Integer> IPePorta = new HashMap<>();`
+***
+
+Per salvare i dati nella tabella usiamo:
+
+`IPePorta.put(richiesta.getAddress(), richiesta.getPort());`
+***
+
+Per controllare i valori del HashMap facciamo:
+
+`IPePorta.containsKey(richiesta.getAddress()) && !IPePorta.containsValue(richiesta.getPort())`
+***
+
+
+## StringTokenizer
+
+
+`import java.util.StringTokenizer;`
+
+
+La classe StringTokenizer permette di spezzare una stringa in pezzetti (tokens) sulla base di un delimitatore (in questo caso / ).
+
+Creiamo una stringa da dividere e istanziamo lo StringTokenizer:
+
+`String msg = new String(richiesta.getData()); StringTokenizer st = new StringTokenizer(msg, "/");`
+***
+
+Creiamo le stringhe da mostrare e assegnamoli i pezzi di `msg` :
+
+`String messaggio = st.nextToken(); String user = st.nextToken();`
+***
+                        
+
+
