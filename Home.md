@@ -112,7 +112,7 @@ Per salvare i dati nella tabella usiamo:
 
 Per controllare i valori del HashMap facciamo:
 
-`IPePorta.containsKey(richiesta.getAddress()) && !IPePorta.containsValue(richiesta.getPort())`
+`IPePorta.containsKey(richiesta.getAddress()) && IPePorta.containsValue(richiesta.getPort())`
 ***
 
 
@@ -126,12 +126,14 @@ La classe StringTokenizer permette di spezzare una stringa in pezzetti (tokens) 
 
 Creiamo una stringa da dividere e istanziamo lo StringTokenizer:
 
-`String msg = new String(richiesta.getData()); StringTokenizer st = new StringTokenizer(msg, "/");`
+`String msg = new String(richiesta.getData());
+ StringTokenizer st = new StringTokenizer(msg, "/");`
 ***
 
 Creiamo le stringhe da mostrare e assegnamoli i pezzi di `msg` :
 
-`String messaggio = st.nextToken(); String user = st.nextToken();`
+`String messaggio = st.nextToken();
+String user = st.nextToken();`
 ***
                         
 
